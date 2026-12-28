@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 299 99" fill="#1a1d21" role="img" aria-labelledby="title">
+  <title id="title">DCA²</title>
+  <path d="M25 10H56C79 10 94 24 94 45S76 90 46 90H3L14 73H46C65 73 76 60 76 46S67 27 55 27H14Z"/>
+  <path fill="#ed4b23" d="M4 64H22Q34 64 40 56L42 53Q44 50 50 50H58L67 36H49Q36 36 31 43L28 47Q26 50 21 50H13Z"/>
+  <g transform="translate(99)"><path d="M79 59C72 80 55 91 34 91 12 91 -1 76 -1 55 -1 28 19 9 46 9 67 9 81 21 82 41H63C62 31 55 26 45 26 30 26 18 39 18 55 18 67 25 74 36 74 46 74 55 69 59 59Z"/></g>
+  <g transform="translate(178)"><path d="M-5 90 41 10H63L80 90H60L49 32 17 90Z"/><path d="M34 75 43 59H62V75Z"/></g>
+  <g transform="translate(258)"><path fill="#ed4b23" d="M3 16C5 6 12 1 22 1 31 1 37 6 36 14 35 21 30 25 23 29L13 35H33L31 43H-1L0 36Q1 32 10 26L20 20Q26 16 26 13 26 9 21 9 15 9 13 16Z"/></g>
+</svg>

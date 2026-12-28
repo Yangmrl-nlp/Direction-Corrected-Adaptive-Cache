@@ -1,12 +1,18 @@
 <div align="center">
-  <img src="docs/assets/mark.svg" width="60" alt="">
-  <h1>DCA²</h1>
-  <h3>Direction-Corrected Adaptive Cache Reuse<br>for Efficient Multimodal Diffusion Inference</h3>
+  <a href="https://yangmrl-nlp.github.io/Direction-Corrected-Adaptive-Cache/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dca2-dark.svg">
+      <img src="docs/assets/dca2.svg" width="264" alt="DCA²">
+    </picture>
+  </a>
+  <h2>Direction-Corrected Adaptive Cache Reuse<br>for Efficient Multimodal Diffusion Inference</h2>
   <p>
-    <a href="https://yangmrl-nlp.github.io/Direction-Corrected-Adaptive-Cache/"><img src="docs/assets/project.svg" height="34" alt="Project page"></a>&nbsp;
-    <a href="#results"><img src="docs/assets/results.svg" height="34" alt="Benchmarks"></a>&nbsp;
-    <a href="#quick-start"><img src="docs/assets/guide.svg" height="34" alt="Quick start"></a>
+    <img src="https://img.shields.io/badge/arXiv-Coming%20soon-b31b1b.svg?logo=arxiv&amp;logoColor=white" alt="arXiv coming soon">
+    <a href="https://yangmrl-nlp.github.io/Direction-Corrected-Adaptive-Cache/"><img src="https://img.shields.io/badge/Project-Page-e4572e.svg?logo=github&amp;logoColor=white" alt="Project page"></a>
+    <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776ab.svg?logo=python&amp;logoColor=white" alt="Python 3.10+"></a>
+    <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-CUDA-ee4c2c.svg?logo=pytorch&amp;logoColor=white" alt="PyTorch with CUDA"></a>
   </p>
+  <p><a href="#method">Method</a> · <a href="#results">Results</a> · <a href="#quick-start">Quick start</a> · <a href="REPRODUCE.md">Reproduction guide</a></p>
 </div>
 
 **DCA² accelerates diffusion inference without retraining.** It checks whether cached features still follow the current denoising trajectory, reuses expensive attention and MLP outputs when possible, and corrects the cache after a refresh.

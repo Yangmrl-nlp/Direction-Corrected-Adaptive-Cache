@@ -25,7 +25,8 @@ svg { width: 18px; height: 18px; vertical-align: middle; fill: none; stroke: cur
 nav, footer .wrap, .links, .brand, .actions, .github, .button, .textlink, .strip, #samples, .switch, #copy-command { display: flex; align-items: center; }
 nav, footer .wrap { height: 80px; gap: 2rem; font-size: 15px; font-weight: 500; }
 nav { justify-content: space-between; border-bottom: 1px solid var(--line); }
-.brand { font-size: 24px; letter-spacing: -1.2px; font-weight: 750; gap: 10px; }
+.brand { flex-shrink: 0; }
+.brand img { height: auto; }
 .links { gap: clamp(20px, 3.2vw, 52px); }
 .github, .textlink, .button { gap: 9px; font-weight: 600; }
 .github { border: 1px solid #c8c9c1; padding: 9px 15px; border-radius: 50px; }
@@ -33,9 +34,9 @@ nav { justify-content: space-between; border-bottom: 1px solid var(--line); }
 .hero { display: grid; grid-template-columns: 1fr 45%; gap: 6%; align-items: center; padding-block: clamp(40px, 4.4vw, 68px); }
 .kicker { font: 600 12px/1.55 var(--mono); letter-spacing: .095em; text-transform: uppercase; color: var(--accent); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; }
-h1 { font-size: clamp(112px, 12.6vw, 174px); line-height: .94; letter-spacing: -.048em; margin: 26px 0 20px -.048em; font-weight: 700; }
-sup { color: var(--accent); font-size: .49em; line-height: 1; vertical-align: top; margin-left: .07em; }
-h1 span { display: block; margin: 24px 0 0 .17em; font-size: clamp(32px, 3.44vw, 49px); line-height: 1.07; letter-spacing: -.048em; font-weight: 550; }
+h1 { margin: 28px 0 20px; }
+h1 img { width: min(80%, 368px); height: auto; }
+h1 span { display: block; margin-top: 26px; font-size: clamp(32px, 3.44vw, 49px); line-height: 1.07; letter-spacing: -.048em; font-weight: 550; }
 .lead, .summary, .setup p:not(.kicker), li p { color: var(--muted); line-height: 1.6; }
 .lead, .summary, .setup p:not(.kicker) { font-size: clamp(17px, 1.42vw, 20px); }
 .lead { max-width: 46ch; }
@@ -134,7 +135,8 @@ footer .brand { margin-right: auto; color: var(--ink); }
   nav, footer .wrap { height: 68px; gap: 16px; font-size: 14px; }
   .links { gap: 18px; }
   .hero, .method, .setup { display: flex; flex-direction: column; align-items: stretch; gap: 40px; }
-  h1 { font-size: 122px; margin-block: 18px; }
+  h1 { margin-block: 20px; }
+  h1 img { width: min(74%, 295px); }
   h1 span { font-size: clamp(30px, 6.9vw, 43px); margin-top: 16px; }
   .actions { margin-top: 22px; }
   .lead { max-width: 56ch; }
@@ -156,8 +158,7 @@ footer .brand { margin-right: auto; color: var(--ink); }
   nav { gap: 10px; }
   .links { margin-left: auto; gap: 14px; }
   .github { padding: 8px 10px; gap: 4px; }
-  .brand { font-size: 20px; gap: 6px; }
-  .brand img { width: 26px; height: 26px; }
+  .brand img { width: 72px; }
   .button { padding: 15px 19px; }
   .actions { gap: 20px; font-size: 15px; }
   .kicker { font-size: 11px; }

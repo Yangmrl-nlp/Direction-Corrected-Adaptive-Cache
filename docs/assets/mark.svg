@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <rect width="48" height="48" rx="13" fill="#df522b"/>
-  <path d="m9 19 14-8 16 8-16 8z" fill="white"/>
-  <path d="m10 25 13 7 15-7m-28 6 13 7 15-7" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#1a1d21">
+  <title>DCA²</title>
+  <style>@media (prefers-color-scheme: dark) { svg { fill: #f0f2f4 } }</style>
+  <path d="M25 10H56C79 10 94 24 94 45S76 90 46 90H3L14 73H46C65 73 76 60 76 46S67 27 55 27H14Z"/><path fill="#ed4b23" d="M4 64H22Q34 64 40 56L42 53Q44 50 50 50H58L67 36H49Q36 36 31 43L28 47Q26 50 21 50H13Z"/>
 </svg>
