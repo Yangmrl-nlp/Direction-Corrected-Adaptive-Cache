@@ -4,7 +4,6 @@ const samples = {
   chair: ["FLUX.1-dev", "A black and white cat sitting on top of a chair.", "square"],
   tennis: ["FLUX.1-dev", "A man holding a tennis racket in the air.", "square"],
   whale: ["MiniMax-H3 · Video frame", "A whale and a seagull flying side by side.", "wide"],
-  kitchen: ["Wan2.1-T2V-1.3B · Video frame", "Table, pan left.", "wide"],
   collage: ["Qwen-Image-Edit", "Generate a collage-style artwork.", "portrait"]
 };
 const pair = document.querySelector("#pair");
