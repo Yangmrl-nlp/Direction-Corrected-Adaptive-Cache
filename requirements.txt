@@ -1,0 +1,21 @@
+# Linux/CUDA inference dependencies.
+accelerate==1.12.0
+av==18.1.0
+diffusers==0.40.0
+einops==0.8.2
+imageio-ffmpeg==0.6.0
+loguru==0.7.3
+lpips==0.1.4
+numpy==2.3.5
+omegaconf==2.3.1
+pillow==12.3.0
+protobuf==6.33.6
+safetensors==0.8.0
+scikit-image==0.26.0
+sentencepiece==0.2.2
+tokenizers==0.22.2
+torch==2.13.0
+torchvision==0.28.0
+transformers==5.14.1
+triton==3.7.1
+imageio==2.37.4

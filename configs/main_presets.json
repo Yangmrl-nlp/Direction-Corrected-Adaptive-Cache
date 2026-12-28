@@ -1,0 +1,94 @@
+{
+  "flux_quality": {
+    "backend": "flux",
+    "threshold": 0.1,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  },
+  "flux_mid": {
+    "backend": "flux",
+    "threshold": 0.125,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  },
+  "flux_fast": {
+    "backend": "flux",
+    "threshold": 0.2,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  },
+  "wan_quality": {
+    "backend": "wan",
+    "threshold": 0.1,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  },
+  "wan_fast": {
+    "backend": "wan",
+    "threshold": 0.2,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  },
+  "h3_quality": {
+    "backend": "h3",
+    "threshold": 0.1,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": [
+      0,
+      1,
+      2,
+      3,
+      18
+    ]
+  },
+  "h3_fast": {
+    "backend": "h3",
+    "threshold": 0.2,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "hunyuan_quality": {
+    "backend": "hunyuan",
+    "threshold": 0.1,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  },
+  "hunyuan_fast": {
+    "backend": "hunyuan",
+    "threshold": 0.2,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  },
+  "hunyuan_default": {
+    "backend": "hunyuan",
+    "threshold": 0.3,
+    "strength": 0.75,
+    "ridge": 0.3,
+    "calibration_start": 4,
+    "forced_full": null
+  }
+}

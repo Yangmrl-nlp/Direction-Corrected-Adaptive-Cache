@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCA² · Direction-Corrected Adaptive Cache Reuse</title>
+  <meta name="description" content="Explore DCA², a training-free method for faster multimodal diffusion inference. Compare dense and cached outputs and see results on five models.">
+  <meta name="theme-color" content="#faf9f5">
+  <meta property="og:title" content="DCA² · Direction-Corrected Adaptive Cache Reuse">
+  <meta property="og:description" content="Compare image generation, video frames and image edits at two cache thresholds. Up to 2.47× faster on FLUX.1-dev.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yangmrl-nlp.github.io/Direction-Corrected-Adaptive-Cache/">
+  <meta property="og:image" content="https://yangmrl-nlp.github.io/Direction-Corrected-Adaptive-Cache/assets/comparison.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="32" alt="">DCA²</a>
+      <div class="links">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#start">Quick start</a>
+      </div>
+      <a class="github" href="https://github.com/Yangmrl-nlp/Direction-Corrected-Adaptive-Cache">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="kicker"><span class="dot"></span> Multimodal diffusion inference</p>
+        <h1 id="title">DCA<sup>2</sup><span>Direction-Corrected<br>Adaptive Cache Reuse</span></h1>
+        <p class="lead">Speed up diffusion without retraining. DCA² checks when cached features can be reused and corrects their direction as denoising progresses.</p>
+        <div class="actions">
+          <a class="button" href="#results">Explore results <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="textlink" href="#start">Get started <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <figure id="compare">
+        <div class="stage">
+          <div class="pair" id="pair">
+            <img class="result" src="assets/chair-fast.webp" alt="DCA² generation of a black and white cat on a chair" fetchpriority="high">
+            <img class="dense" src="assets/chair-dense.webp" alt="Dense generation of the same prompt" fetchpriority="high">
+            <span class="tag left">Dense</span>
+            <span class="tag right" id="tag">DCA² · θ 0.2</span>
+            <span class="divider"><span aria-hidden="true">‹ ›</span></span>
+            <input id="split" type="range" min="0" max="100" value="44" aria-label="Share of the image showing dense inference" aria-valuetext="44% dense" aria-describedby="hint">
+          </div>
+        </div>
+        <figcaption>
+          <div class="strip">
+            <div id="samples" role="group" aria-label="Choose a paper example">
+              <button data-case="chair" aria-pressed="true" aria-label="Cat on a chair, FLUX"><img src="assets/chair-fast.webp" alt=""></button>
+              <button data-case="tennis" aria-pressed="false" aria-label="Tennis player, FLUX"><img src="assets/tennis-fast.webp" alt=""></button>
+              <button data-case="whale" aria-pressed="false" aria-label="Whale and seagull, MiniMax-H3"><img src="assets/whale-fast.webp" alt=""></button>
+              <button data-case="kitchen" aria-pressed="false" aria-label="Kitchen, Wan"><img src="assets/kitchen-fast.webp" alt=""></button>
+              <button data-case="collage" aria-pressed="false" aria-label="Collage, Qwen-Image-Edit"><img src="assets/collage-fast.webp" alt=""></button>
+            </div>
+            <div class="switch" role="group" aria-label="Example threshold">
+              <button data-mode="quality" aria-pressed="false">θ 0.1</button>
+              <button data-mode="fast" aria-pressed="true">θ 0.2</button>
+            </div>
+          </div>
+          <p id="caption" aria-live="polite">FLUX.1-dev · A black and white cat sitting on top of a chair.</p>
+          <span id="hint">Drag the divider or use the arrow keys to compare.</span>
+        </figcaption>
+      </figure>
+    </section>
+    <div class="band">
+      <div class="wrap stats">
+        <p class="kicker">SPEEDUP OVER DENSE <br>20 STEPS &nbsp; / &nbsp; θ = 0.2</p>
+        <dl>
+          <div><dt>FLUX.1-dev</dt><dd>2.47×</dd></div>
+          <div><dt>Qwen-Image-Edit</dt><dd>2.26×</dd></div>
+          <div><dt>HunyuanVideo</dt><dd>2.24×</dd></div>
+          <div><dt>Wan2.1-T2V-1.3B</dt><dd>2.21×</dd></div>
+          <div><dt>MiniMax-H3</dt><dd>1.94×</dd></div>
+        </dl>
+      </div>
+    </div>
+    <section class="wrap section" id="method">
+      <p class="kicker">01 &nbsp; / &nbsp; Method</p>
+      <h2>When is it safe to reuse a feature?</h2>
+      <p class="summary">Two residuals can have similar magnitudes and still point in different directions. Reusing one in place of the other can steer a sample off its denoising path.</p>
+      <div class="method">
+        <ol>
+          <li><h3>Probe the first block</h3><p>Sample 64 visual tokens and compare their current residuals with a reconstruction from cached features. Refresh when the weighted relative error reaches θ.</p></li>
+          <li><h3>Reuse with current conditions</h3><p>Reuse costly attention and MLP features in the interior blocks. Recompute the lightweight modulation for the current timestep.</p></li>
+          <li><h3>Calibrate the next cache</h3><p>On eligible refreshes, fit the error between old and fresh features with ridge regression. Apply the correction to the next cache while preserving the current block output.</p></li>
+        </ol>
+        <figure>
+          <a class="diagram" href="assets/method.png"><img loading="lazy" src="assets/method.png" width="1970" height="1028" alt="Refresh and reuse paths, the sampled token decision and the ridge regression update in DCA²"></a>
+          <figcaption><a href="assets/method.png">Open full diagram <svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap section" id="results">
+      <p class="kicker">02 &nbsp; / &nbsp; Benchmarks</p>
+      <h2>Speed and quality at two thresholds</h2>
+      <p class="summary">A lower threshold triggers more frequent refreshes. Switch between the two settings to compare latency and task scores with dense inference.</p>
+      <div class="switch big" role="group" aria-label="Benchmark threshold">
+        <button data-mode="quality" aria-pressed="false">Quality &nbsp; θ = 0.1</button>
+        <button data-mode="fast" aria-pressed="true">Speed &nbsp; θ = 0.2</button>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Benchmark results" tabindex="0">
+        <table>
+          <caption class="sr" id="table-title" aria-live="polite">DCA² at θ = 0.2 compared with dense inference</caption>
+          <thead><tr><th scope="col">Model / benchmark</th><th scope="col">Dense</th><th scope="col">DCA²</th><th scope="col">Speedup</th><th scope="col">Task metric ↑</th><th scope="col">Dense → DCA²</th></tr></thead>
+          <tbody>
+            <tr data-quality="5.81|2.01|1.0085" data-fast="4.73|2.47|0.8495">
+              <th scope="row">FLUX.1-dev<small>COCO 2017 val</small></th><td>11.70 s</td><td>4.73 s</td><td><strong>2.47×</strong></td><td>ImageReward</td><td>1.0438 → <b>0.8495</b></td>
+            </tr>
+            <tr data-quality="36.22|1.75|7.500" data-fast="28.12|2.26|7.401">
+              <th scope="row">Qwen-Image-Edit<small>GEditBench</small></th><td>63.48 s</td><td>28.12 s</td><td><strong>2.26×</strong></td><td>GEdit-EN OS</td><td>7.458 → <b>7.401</b></td>
+            </tr>
+            <tr data-quality="121.25|1.84|51.27%" data-fast="99.30|2.24|46.91%">
+              <th scope="row">HunyuanVideo<small>VBench 2.0</small></th><td>222.63 s</td><td>99.30 s</td><td><strong>2.24×</strong></td><td>VBench 2.0</td><td>52.64% → <b>46.91%</b></td>
+            </tr>
+            <tr data-quality="54.17|1.86|53.94%" data-fast="45.58|2.21|51.12%">
+              <th scope="row">Wan2.1-T2V-1.3B<small>VBench 2.0</small></th><td>100.70 s</td><td>45.58 s</td><td><strong>2.21×</strong></td><td>VBench 2.0</td><td>56.67% → <b>51.12%</b></td>
+            </tr>
+            <tr data-quality="95.50|1.39|63.60%" data-fast="68.67|1.94|62.51%">
+              <th scope="row">MiniMax-H3<small>VBench 2.0</small></th><td>133.04 s</td><td>68.67 s</td><td><strong>1.94×</strong></td><td>VBench 2.0</td><td>64.16% → <b>62.51%</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Reported on NVIDIA RTX 6000D GPUs with 20 requested sampling steps, η = 0.75 and κ = 0.3. COCO uses 5,000 validation images. VBench uses 3,209 videos per model. Generation time includes prompt encoding, denoising and decoding. It excludes loading, warmup, export and scoring.</p>
+    </section>
+    <section class="wrap section setup" id="start">
+      <div>
+        <p class="kicker">03 &nbsp; / &nbsp; Quick start</p>
+        <h2>Run DCA²</h2>
+        <p>Check a single FLUX case with Python 3.10+ and no GPU. For inference, follow the Linux and CUDA setup in the repository.</p>
+        <a class="textlink" href="https://github.com/Yangmrl-nlp/Direction-Corrected-Adaptive-Cache#quick-start">Installation guide <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="terminal">
+        <div><span>Shell &nbsp; / &nbsp; Dry run</span><button id="copy-command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button></div>
+        <pre tabindex="0"><code>git clone https://github.com/Yangmrl-nlp/Direction-Corrected-Adaptive-Cache.git
+cd Direction-Corrected-Adaptive-Cache
+PYTHON=python3 ./scripts/run_coco2017.sh generate \
+  --model-path models/FLUX.1-dev --gpus 0 \
+  --cases coco_val2017_000000000139 \
+  --output outputs/flux --dry-run</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt="">DCA²</a>
+    <a href="https://github.com/Yangmrl-nlp/Direction-Corrected-Adaptive-Cache/blob/main/THIRD_PARTY_NOTICES.md">Attribution</a>
+    <a href="https://github.com/Yangmrl-nlp/Direction-Corrected-Adaptive-Cache">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </div></footer>
+</body>
+</html>

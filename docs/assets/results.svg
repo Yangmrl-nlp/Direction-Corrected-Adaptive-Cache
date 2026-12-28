@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Benchmarks" width="145" height="34" viewBox="0 0 145 34">
+  <rect width="145" height="34" rx="8" fill="#262d31"/>
+  <g fill="none" stroke="white" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 25V10m0 15h16M16 21v-5m5 5V9m5 12v-8"/></g>
+  <text x="85.0" y="22" font-size="14" fill="white" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Benchmarks</text>
+</svg>
