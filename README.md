@@ -5,7 +5,7 @@
       <img src="docs/assets/dca2.svg" width="264" alt="DCA²">
     </picture>
   </a>
-  <h2>Direction-Corrected Adaptive Cache Reuse<br>for Efficient Multimodal Diffusion Inference</h2>
+  <h2>Direction-Corrected Adaptive Cache Reuse for Efficient Multimodal Diffusion Inference</h2>
   <p>
     <img src="https://img.shields.io/badge/arXiv-Coming%20soon-b31b1b.svg?logo=arxiv&amp;logoColor=white" alt="arXiv coming soon">
     <a href="https://yangmrl-nlp.github.io/Direction-Corrected-Adaptive-Cache/"><img src="https://img.shields.io/badge/Project-Page-e4572e.svg?logo=github&amp;logoColor=white" alt="Project page"></a>
