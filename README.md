@@ -7,7 +7,7 @@
   </a>
   <h2>Direction-Corrected Adaptive Cache Reuse for Efficient Multimodal Diffusion Inference</h2>
   <p>
-    <a href="https://arxiv.org/pdf/2612.46222"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg?logo=arxiv&logoColor=white" alt="arXiv coming soon">
+    <a href="https://arxiv.org/pdf/2612.46222"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg?logo=arxiv&logoColor=white" alt="arXiv coming soon"></a>
     <a href="https://yangmrl-nlp.github.io/Direction-Corrected-Adaptive-Cache/"><img src="https://img.shields.io/badge/Project-Page-e4572e.svg?logo=github&amp;logoColor=white" alt="Project page"></a>
     <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776ab.svg?logo=python&amp;logoColor=white" alt="Python 3.10+"></a>
     <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-CUDA-ee4c2c.svg?logo=pytorch&amp;logoColor=white" alt="PyTorch with CUDA"></a>
